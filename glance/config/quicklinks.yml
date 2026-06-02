@@ -122,6 +122,14 @@
             url: https://bazarr.${INTERNAL_DOMAIN}
             check-url: http://${SERVER_IP}:6767
             icon: di:bazarr
+          - title: Cleanuparr
+            url: https://cleanuparr.${INTERNAL_DOMAIN}
+            check-url: http://${SERVER_IP}:11011
+            icon: /assets/cleanuparr.webp
+          - title: Maintainerr
+            url: https://maintainerr.${INTERNAL_DOMAIN}
+            check-url: http://${SERVER_IP}:6246
+            icon: di:maintainerr
         
         - type: monitor
           cache: 1m
