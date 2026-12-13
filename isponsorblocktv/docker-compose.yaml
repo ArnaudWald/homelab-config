@@ -1,0 +1,23 @@
+services:
+  isponsorblocktv:
+    image: ghcr.io/dmunozv04/isponsorblocktv:v2.11.0@sha256:d1e876636754fb2b54490feebe3af4a321f7f2a932a2d57b67b2a667eea40823
+    container_name: isponsorblocktv
+    restart: unless-stopped
+    user: "1000:1000"
+    volumes:
+      - /data/appdata/isponsorblocktv:/app/data
+    environment:
+      TZ: Europe/Paris
+    labels:
+      com.centurylinklabs.watchtower.enable: "false"
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 256m
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "3"
+        compress: "true"
